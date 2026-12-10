@@ -6,6 +6,8 @@ ML11 dự báo phụ tải điện của từng khách hàng trong 24 giờ ti�
 
 > **Phạm vi ML11 đã chốt cho phiên bản hiện tại.** Nhóm dự báo **24 giá trị công suất trung bình theo giờ (kW)** cho mỗi khách hàng trong 24 giờ tiếp theo, kèm **khoảng dự báo 80% cho từng giờ**. Bước 15 phút ở đoạn trên mô tả dữ liệu nguồn. Phương án trả 96 giá trị là phương án từng được cân nhắc.
 
+**Mục tiêu đề xuất tuần 1.** Dự báo công suất trung bình theo giờ cho từng khách hàng, đánh giá sai số và độ bao phủ khoảng dự báo 80%, rồi phát cảnh báo khi số đo thực nằm ngoài khoảng. Xem [báo cáo Word tuần 1](docs/Bao_cao_tuan_1_ML11.docx) và [từ điển dữ liệu đầy đủ](docs/data_dictionary.md).
+
 ## 2. Công nghệ sử dụng
 
 | Công nghệ | Công dụng |
@@ -246,3 +248,14 @@ Có thể tải ZIP thủ công từ trang UCI, đặt `LD2011_2014.txt` vào `d
 
 - Run All (Chạy tất cả) hiển thị tiến độ, số phần đã đọc và thời gian còn lại ước tính. Notebook dùng bộ đọc số cho tệp sạch và chỉ quét thêm lượt để đếm chính xác các điểm vượt ngưỡng đã tính. Bảng cuối ghi thời gian thực thi thực tế.
 - Lần kiểm thử trong VS Code với kernel Python (ML11): 17 ô mã chạy thành công, tổng thời gian trong notebook **41,17 giây**. Lượt kiểm tra đọc 69 phần trong **21,33 giây**, lượt đếm vượt ngưỡng đọc 69 phần trong **14,55 giây**.
+
+## 13. Nghiệm thu bốn đầu việc tuần 1
+
+| Đầu việc | Sản phẩm và cách kiểm tra |
+| --- | --- |
+| Phát biểu bài toán | [Notebook tổng quan](notebooks/01_data_overview.ipynb) và [báo cáo Word](docs/Bao_cao_tuan_1_ML11.docx). |
+| Dữ liệu đã tải | 710.998.915 byte (678,06 MiB), 140.256 dòng × 371 cột. Chạy `python scripts/download_data.py` để kiểm tra tệp hiện có hoặc tải nếu chưa có. |
+| Từ điển dữ liệu | [Danh mục đầy đủ 371 cột](docs/data_dictionary.md). |
+| Kho Git | [Kho ML11 trên GitHub](https://github.com/hai12354/ML11-Electricity-Forecasting). Tệp gốc để cục bộ tại `data/raw/LD2011_2014.txt`. |
+
+Bản nghiệm thu chạy đủ **21 ô mã** bằng kernel Python (ML11) trong **22,45 giây** tính trong notebook. Đỉnh bộ nhớ thường trú của tiến trình kernel đo được là **582,09 MiB**. Bản này đọc tệp gốc một lượt, dùng vùng lưu tạm để tính tứ phân vị chính xác và đếm điểm vượt ngưỡng theo từng khách hàng. Cài thư viện theo `requirements.txt` rồi mở project trong VS Code, chọn **Python (ML11)** và bấm **Run All**. Kết quả đo ở mục 12 thuộc bản trước.
