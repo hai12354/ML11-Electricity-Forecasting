@@ -1,92 +1,242 @@
-# ML11-Electricity-Forecasting
+# ML11 — Dự báo phụ tải điện 24 giờ tới
 
-Dự báo phụ tải điện 24 giờ tới cho hàng trăm khách hàng
+## 1. Giới thiệu đề tài
 
-Tuần 1 thiết lập môi trường Python 3.11, Jupyter và quy trình cộng tác cho nhóm ba người. Bài kiểm tra dùng 48 giá trị phụ tải tổng hợp và một phép nhân ma trận. Dữ liệu khách hàng và việc huấn luyện mô hình thuộc các giai đoạn sau.
+ML11 dự báo phụ tải điện của từng khách hàng trong 24 giờ tiếp theo từ lịch sử tiêu thụ. Nhóm sẽ xây dựng quy trình từ xử lý chuỗi thời gian đến so sánh mô hình và trình bày dự báo trên dashboard. Dữ liệu gốc có độ phân giải 15 phút. Nếu giữ độ phân giải này, mỗi lần dự báo trả về 96 giá trị cho mỗi khách hàng.
 
-## Máy chính · Windows x64, Conda và RTX 3060
+## 2. Công nghệ sử dụng
 
-Trên máy chính, mở **Anaconda Prompt** và chạy các lệnh sau để dùng môi trường đã thiết lập.
+| Công nghệ | Công dụng |
+| --- | --- |
+| Python 3.11 | Môi trường chung của nhóm |
+| Pandas, NumPy | Đọc dữ liệu, xử lý thời gian và tính toán |
+| Scikit-learn, LightGBM | Phân cụm K-Means, mô hình học máy và đánh giá |
+| Statsmodels | Phân tích chuỗi thời gian và xây dựng mô hình cơ sở |
+| PyTorch, CUDA | Phát triển mô hình học sâu, tăng tốc trên GPU NVIDIA |
+| Jupyter Notebook, Streamlit | Khám phá dữ liệu và xây dựng dashboard |
+| Git, GitHub | Quản lý phiên bản và duyệt thay đổi |
+
+LightGBM và Streamlit thuộc các phần việc tiếp theo. Lệnh cài hai gói này nằm ở mục 6 vì chúng chưa có trong `requirements.txt`.
+
+## 3. Cấu trúc thư mục
+
+```text
+ML11-Electricity-Forecasting/
+├── data/
+│   ├── raw/
+│   └── processed/
+├── notebooks/
+├── outputs/
+├── scripts/
+│   └── check_environment.py
+├── src/
+├── .gitignore
+├── environment.yml
+├── requirements.txt
+└── README.md
+```
+
+| Thư mục | Nội dung |
+| --- | --- |
+| `data/` | Dữ liệu cục bộ của dự án |
+| `data/raw/` | Dữ liệu UCI nguyên bản sau khi giải nén |
+| `data/processed/` | Dữ liệu sạch và dữ liệu trung gian |
+| `notebooks/` | Notebook khám phá dữ liệu, thử nghiệm và đánh giá |
+| `outputs/` | Biểu đồ, dự báo và mô hình lưu cục bộ |
+| `scripts/` | Lệnh chạy độc lập, hiện có bài kiểm tra môi trường |
+| `src/` | Mã Python dùng chung cho các bước xử lý và mô hình |
+
+Các thư mục trống được giữ bằng `.gitkeep`. `requirements.txt` liệt kê thư viện Python. `environment.yml` mô tả cấu hình Conda cho Windows x64 có GPU NVIDIA, dùng bản CUDA 12.4.
+
+## 4. Tải và mở dự án
+
+Cài Git và VS Code. Mở Terminal tại thư mục bạn muốn chứa dự án, rồi chạy:
+
+```powershell
+git clone https://github.com/hai12354/ML11-Electricity-Forecasting.git
+cd ML11-Electricity-Forecasting
+code .
+```
+
+Nếu Terminal chưa nhận lệnh `code`, mở VS Code, chọn **File → Open Folder** và chọn thư mục vừa clone. Cài hai tiện ích **Python** và **Jupyter** của Microsoft. Chạy các lệnh còn lại từ thư mục gốc của dự án.
+
+## 5. Cài đặt môi trường
+
+Chọn một phương án và giữ nguyên môi trường đó khi cài thư viện, chạy mã và làm notebook. Các lệnh bên dưới dành cho Windows x64.
+
+### Phương án A — Anaconda
+
+Trong **Anaconda Prompt**, tại thư mục dự án, tạo môi trường Python 3.11:
 
 ```bat
-cd /d D:\ML11-Electricity-Forecasting
+conda create --name ml11 python=3.11 pip
 conda activate ml11
+python --version
+```
+
+Nếu đã có môi trường `ml11`, dùng `conda activate ml11` và kiểm tra Python là 3.11.x. Sau khi kích hoạt, chạy **một** lệnh cài PyTorch ở mục 6, rồi cài các thư viện dự án:
+
+```bat
+python -m pip install -r requirements.txt
 python -m pip check
-python scripts/check_environment.py --device cuda
-python -m jupyterlab
 ```
 
-Trong JupyterLab, chọn kernel **Python (ML11 GPU)**. Để dựng lại trên một máy Windows x64 có driver NVIDIA tương thích, mở Anaconda Prompt tại thư mục chứa `environment.yml` và chạy các lệnh dưới đây. Chỉ chạy lệnh tạo khi tên `ml11` còn trống. Có thể kiểm tra bằng `conda env list`.
+### Phương án B — Python venv
 
-```bat
-conda env create -f environment.yml
-conda activate ml11
-python -m ipykernel install --user --name ml11 --display-name "Python (ML11 GPU)"
-python scripts/check_environment.py --device cuda
-```
-
-`environment.yml` cài Python 3.11, đọc các phiên bản thư viện trong `requirements.txt` và chọn wheel PyTorch 2.6.0 có CUDA 12.4. Cấu hình này đã chạy phép nhân tensor trên RTX 3060 12 GB với driver 610.88. Có thể xem driver hiện tại bằng `nvidia-smi`. [Các bản cài đặt chính thức của PyTorch](https://pytorch.org/get-started/previous-versions/#v260)
-
-## Hai máy thành viên · Windows x64, venv và CPU
-
-Mỗi thành viên chỉ cần Git và CPython 3.11 64-bit. Trong PowerShell, chuyển vào thư mục dự án rồi chạy các lệnh sau. Nếu máy dùng lệnh `python` thay cho `py`, kiểm tra `python --version` trả về 3.11.x rồi tạo môi trường bằng `python -m venv .venv`.
+Cài CPython 3.11 64-bit cùng trình khởi chạy Python cho Windows. Trong PowerShell, tạo và kiểm tra môi trường:
 
 ```powershell
 py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install "torch==2.6.0+cpu" --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe --version
+```
+
+Nếu máy dùng lệnh `python`, kiểm tra `python --version` là 3.11.x rồi chạy `python -m venv .venv`. Chạy **một** lệnh cài PyTorch dành cho venv ở mục 6, rồi cài các thư viện:
+
+```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
+```
+
+Các lệnh gọi trực tiếp Python trong `.venv`, nên có thể chạy bằng PowerShell mà không cần kích hoạt môi trường.
+
+## 6. Sử dụng CPU, GPU, VS Code và Jupyter
+
+### Cài PyTorch
+
+Nếu dùng CPU, chạy lệnh tương ứng với môi trường đã chọn:
+
+```powershell
+# Conda đã kích hoạt
+python -m pip install "torch==2.6.0+cpu" --index-url https://download.pytorch.org/whl/cpu
+
+# Python venv
+.\.venv\Scripts\python.exe -m pip install "torch==2.6.0+cpu" --index-url https://download.pytorch.org/whl/cpu
+```
+
+Nếu dùng GPU NVIDIA, chạy `nvidia-smi` để kiểm tra máy nhận GPU và driver hỗ trợ CUDA 12.4. Gói PyTorch đã kèm thư viện CUDA cần thiết để chạy. Chạy lệnh tương ứng:
+
+```powershell
+# Conda đã kích hoạt
+python -m pip install "torch==2.6.0+cu124" --index-url https://download.pytorch.org/whl/cu124
+
+# Python venv
+.\.venv\Scripts\python.exe -m pip install "torch==2.6.0+cu124" --index-url https://download.pytorch.org/whl/cu124
+```
+
+Sau khi cài `requirements.txt`, chạy lệnh phù hợp. Chế độ CUDA thực hiện phép nhân ma trận trên GPU và đối chiếu với NumPy.
+
+```powershell
+# Conda đã kích hoạt
+python scripts/check_environment.py --device cpu
+python scripts/check_environment.py --device cuda
+
+# Python venv
 .\.venv\Scripts\python.exe scripts/check_environment.py --device cpu
-.\.venv\Scripts\python.exe -m ipykernel install --user --name ml11-cpu --display-name "Python (ML11 CPU)"
+.\.venv\Scripts\python.exe scripts/check_environment.py --device cuda
+```
+
+Chọn `--device cpu` trên máy CPU. Khi làm phần mô hình cây hoặc dashboard, cài thêm LightGBM và Streamlit vào môi trường đang dùng:
+
+```powershell
+# Conda đã kích hoạt
+python -m pip install lightgbm streamlit
+
+# Python venv
+.\.venv\Scripts\python.exe -m pip install lightgbm streamlit
+```
+
+### Chọn trình thông dịch và kernel
+
+1. Trong VS Code, nhấn **Ctrl+Shift+P** và chọn **Python: Select Interpreter**.
+2. Chọn môi trường Conda `ml11` hoặc `.venv\Scripts\python.exe`. Nếu cần nhập đường dẫn thủ công, chạy `python -c "import sys; print(sys.executable)"` trong Anaconda Prompt đã kích hoạt để lấy đường dẫn Python của Conda.
+3. Tạo hoặc mở tệp `.ipynb` trong `notebooks/`, bấm **Select Kernel** và chọn đúng môi trường. Nếu dùng trình duyệt, đăng ký kernel và mở JupyterLab bằng cặp lệnh tương ứng:
+
+```powershell
+# Conda đã kích hoạt
+python -m ipykernel install --user --name ml11 --display-name "Python (ML11 Conda)"
+python -m jupyterlab
+
+# Python venv
+.\.venv\Scripts\python.exe -m ipykernel install --user --name ml11-venv --display-name "Python (ML11 venv)"
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
 
-Các lệnh gọi thẳng Python trong `.venv`, kể cả khi PowerShell hạn chế chạy script kích hoạt. Trong JupyterLab, chọn **Python (ML11 CPU)**. Để kiểm tra notebook dùng đúng môi trường, chạy ô sau.
+Trong notebook, chạy ô sau để xác nhận kernel. Máy CPU thường hiển thị hậu tố `+cpu` và `False`. Máy GPU dùng cấu hình trên sẽ hiển thị `+cu124` và `True`.
 
 ```python
 import sys
 import torch
 
 print(sys.executable)
-print(torch.__version__, torch.version.cuda)
+print(torch.__version__, torch.cuda.is_available())
 ```
 
-Máy CPU sẽ hiển thị đường dẫn trong `.venv`, phiên bản Torch có hậu tố `+cpu` và giá trị CUDA `None`. Máy chính sẽ hiển thị Python trong `envs\ml11`, hậu tố `+cu124` và CUDA `12.4`.
+## 7. Tải bộ dữ liệu
 
-Khi bài kiểm tra môi trường thành công, dòng cuối ghi thiết bị đã dùng, kích thước hai ma trận `256x128 @ 128x64` và `sum=12580231`. Bài kiểm tra so sánh từng phần tử với kết quả NumPy. Chế độ `--device cuda` báo lỗi nếu PyTorch không dùng được GPU.
+Tải gói ZIP từ trang [UCI ElectricityLoadDiagrams20112014](https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014). Bộ dữ liệu gồm số đo phụ tải của 370 khách hàng theo chu kỳ 15 phút. ZIP khoảng 249 MB và tệp dữ liệu sau giải nén khoảng 678 MB.
 
-## Thư mục làm việc
+1. Trên trang UCI, chọn **Download** rồi giải nén ZIP.
+2. Chép tệp `LD2011_2014.txt` vào `data/raw/`. Đường dẫn cuối cùng tính từ thư mục gốc là `data/raw/LD2011_2014.txt`.
+3. Chạy hai lệnh sau để xác nhận tệp nằm đúng chỗ và Git bỏ qua tệp:
 
-| Đường dẫn | Nội dung |
+```powershell
+Get-Item .\data\raw\LD2011_2014.txt
+git check-ignore data/raw/LD2011_2014.txt
+```
+
+Khi đọc bằng Pandas, dùng dấu chấm phẩy để tách cột. Cột đầu là mốc thời gian, các cột sau là phụ tải theo kW. Lưu dữ liệu đã xử lý vào `data/processed/`. Mỗi thành viên tải dữ liệu từ UCI và lưu cục bộ, không đưa tệp dữ liệu lớn lên GitHub.
+
+## 8. Phân công công việc
+
+| Thành viên | Phụ trách |
 | --- | --- |
-| `data/raw/` | Bản gốc của dữ liệu phụ tải, lưu cục bộ |
-| `data/processed/` | Dữ liệu sau xử lý, lưu cục bộ |
-| `notebooks/` | Notebook của nhóm |
-| `src/` | Mã Python dùng chung |
-| `scripts/check_environment.py` | Đọc/ghi Parquet trong bộ nhớ, kiểm tra thống kê, vẽ biểu đồ và đối chiếu phép nhân tensor với NumPy |
-| `outputs/` | Biểu đồ và kết quả sinh ra trên từng máy |
+| 1 | Tải và kiểm tra dữ liệu, khám phá dữ liệu (EDA), tiền xử lý, xây dựng mô hình cơ sở |
+| 2 | Tạo đặc trưng, phân cụm K-Means, huấn luyện và so sánh các mô hình học máy |
+| 3 | Xây dựng mô hình học sâu, tổng hợp đánh giá, làm dashboard Streamlit và quản lý tiến độ dự án |
 
-`.gitignore` bỏ qua dữ liệu và kết quả trong ba thư mục lưu cục bộ, môi trường `.venv` và checkpoint của Jupyter. Các tệp `.gitkeep` giúp giữ cấu trúc thư mục khi clone kho.
+## 9. Làm việc nhóm trên GitHub
 
-## Làm việc nhóm qua GitHub
-
-1. Khi lấy dự án lần đầu, chạy `git clone https://github.com/hai12354/ML11-Electricity-Forecasting.git`, rồi `cd ML11-Electricity-Forecasting`. Mỗi người chọn một đầu việc và một nhánh riêng. Ví dụ dưới đây minh họa một thay đổi tài liệu.
-2. Kiểm tra `git status`, lưu phần đang làm trên nhánh của mình, rồi bắt đầu nhánh mới từ `main` đã đồng bộ.
+1. Clone một lần theo mục 4. Trước khi nhận việc mới, chạy `git status` và lưu thay đổi đang làm trên nhánh của mình. Cập nhật `main` và tạo nhánh riêng. Ví dụ cho công việc khám phá dữ liệu:
 
    ```bash
    git switch main
    git pull --ff-only origin main
-   git switch -c docs/huong-dan-du-lieu
+   git switch -c feature/eda
    ```
 
-3. Sau khi sửa README, kiểm tra thay đổi rồi chỉ stage tệp liên quan. Với thay đổi môi trường, chạy lại `pip check` bằng Python của dự án và bài kiểm tra CPU hoặc CUDA ở trên.
+2. Sửa mã hoặc notebook, chạy kiểm tra liên quan, rồi xem thay đổi. Ví dụ khi bạn đã lưu notebook `notebooks/01_eda.ipynb`:
 
    ```bash
+   git status --short
    git diff
-   git add -- README.md
+   git add -- notebooks/01_eda.ipynb
    git diff --cached
-   git commit -m "Bổ sung hướng dẫn thư mục dữ liệu"
+   git commit -m "Thêm notebook khám phá dữ liệu"
+   git push -u origin feature/eda
    ```
 
-4. Khi đã kiểm tra nội dung commit và sẵn sàng chia sẻ, chạy `git push -u origin docs/huong-dan-du-lieu`. Trên GitHub, mở **Compare & pull request**, chọn nhánh đích `main`, mô tả thay đổi và ghi kết quả kiểm thử. Mời một thành viên khác review.
-5. Nếu cần chỉnh theo góp ý, commit và push lên cùng nhánh để cập nhật Pull Request. Sau khi nhóm duyệt và merge, mỗi thành viên chạy `git switch main` và `git pull --ff-only origin main` trước khi bắt đầu việc tiếp theo.
+3. Trên GitHub, chọn **Compare & pull request**, đặt nhánh đích là `main` và nhánh nguồn là nhánh của bạn. Mô tả thay đổi, ghi cách kiểm tra, rồi nhờ một thành viên duyệt. Commit và push tiếp trên cùng nhánh để cập nhật Pull Request. Không tự ý push trực tiếp lên `main`.
+4. Nếu Pull Request có xung đột, cập nhật nhánh của mình từ `origin/main`:
+
+   ```bash
+   git switch feature/eda
+   git fetch origin
+   git merge origin/main
+   ```
+
+   Dùng **Merge Editor** trong VS Code hoặc bàn với người sửa cùng tệp để chọn nội dung cuối cùng. Chạy lại kiểm tra, dùng `git add --` kèm đường dẫn từng tệp đã xử lý, rồi chạy `git merge --continue` và `git push`. Nếu cần quay về trạng thái trước lần merge đang dang dở, dùng `git merge --abort`. Sau khi Pull Request được gộp, chuyển về `main` và chạy `git pull --ff-only origin main`.
+
+## 10. Quy định chung
+
+- Dùng chữ thường, không dấu và dấu gạch dưới cho tên tệp Python và notebook, ví dụ `build_features.py` và `01_eda.ipynb`.
+- Đặt tên biến và hàm theo mục đích. Chú thích các giả định quan trọng, đơn vị, cách xử lý thời gian và lý do của những bước khó hiểu. Đưa mã dùng lại từ notebook vào `src/`.
+- Lưu môi trường ảo và API key cục bộ. Đặt dữ liệu lớn trong `data/raw/` hoặc `data/processed/`, lưu mô hình và kết quả lớn trong `outputs/`. Kiểm tra danh sách tệp đã stage trước khi commit. Xóa đầu ra notebook có dữ liệu nhạy cảm hoặc kích thước lớn trước khi chia sẻ.
+
+## 11. Lộ trình thực hiện
+
+- [x] **Tuần 1.** Tạo cấu trúc dự án, chuẩn bị môi trường Python 3.11 và kiểm tra CPU, GPU, Jupyter.
+- [ ] **Tuần 1.** Ba thành viên tự kiểm tra môi trường trên máy sẽ dùng và thống nhất quy trình GitHub.
+- [ ] **Tuần 2.** Tải bộ dữ liệu, thực hiện EDA, xử lý mốc thời gian, chia tập theo thời gian và xây dựng mô hình cơ sở.
+- [ ] **Tuần 3.** Tạo đặc trưng trễ và đặc trưng lịch, phân cụm K-Means, huấn luyện và đánh giá các mô hình học máy.
+- [ ] **Tuần 4.** Thử mô hình học sâu, so sánh với mô hình cơ sở và mô hình học máy trên cùng tập kiểm tra.
+- [ ] **Tuần 5.** Hoàn thiện dashboard, tài liệu tái lập kết quả và nội dung trình bày.
