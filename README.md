@@ -4,6 +4,8 @@
 
 ML11 dự báo phụ tải điện của từng khách hàng trong 24 giờ tiếp theo từ lịch sử tiêu thụ. Nhóm sẽ xây dựng quy trình từ xử lý chuỗi thời gian đến so sánh mô hình và trình bày dự báo trên dashboard. Dữ liệu gốc có độ phân giải 15 phút. Nếu giữ độ phân giải này, mỗi lần dự báo trả về 96 giá trị cho mỗi khách hàng.
 
+> **Phạm vi ML11 đã chốt cho phiên bản hiện tại.** Nhóm dự báo **24 giá trị công suất trung bình theo giờ (kW)** cho mỗi khách hàng trong 24 giờ tiếp theo, kèm **khoảng dự báo 80% cho từng giờ**. Bước 15 phút ở đoạn trên mô tả dữ liệu nguồn. Phương án trả 96 giá trị là phương án từng được cân nhắc.
+
 ## 2. Công nghệ sử dụng
 
 | Công nghệ | Công dụng |
@@ -232,3 +234,15 @@ Có thể tải ZIP thủ công từ trang UCI, đặt `LD2011_2014.txt` vào `d
 - [ ] **Tuần 3.** Tạo đặc trưng trễ và đặc trưng lịch, phân cụm K-Means, huấn luyện và đánh giá các mô hình học máy.
 - [ ] **Tuần 4.** Thử mô hình học sâu, so sánh với mô hình cơ sở và mô hình học máy trên cùng tập kiểm tra.
 - [ ] **Tuần 5.** Hoàn thiện dashboard, tài liệu tái lập kết quả và nội dung trình bày.
+
+## 12. Cập nhật notebook tuần 1
+
+- Notebook chia nhỏ các ô kiểm tra và trình bày ví dụ đọc số đo, quy đổi kWh, diễn giải thống kê và quy trình dự báo theo giờ.
+- Cài thêm tqdm (thư viện hiển thị thanh tiến độ) nếu môi trường ML11 được tạo trước bản cập nhật:
+
+  ```powershell
+  python -m pip install tqdm==4.70.1
+  ```
+
+- Run All (Chạy tất cả) hiển thị tiến độ, số phần đã đọc và thời gian còn lại ước tính. Notebook dùng bộ đọc số cho tệp sạch và chỉ quét thêm lượt để đếm chính xác các điểm vượt ngưỡng đã tính. Bảng cuối ghi thời gian thực thi thực tế.
+- Lần kiểm thử trong VS Code với kernel Python (ML11): 17 ô mã chạy thành công, tổng thời gian trong notebook **41,17 giây**. Lượt kiểm tra đọc 69 phần trong **21,33 giây**, lượt đếm vượt ngưỡng đọc 69 phần trong **14,55 giây**.
