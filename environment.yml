@@ -1,0 +1,10 @@
+name: ml11
+channels:
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      # Official PyTorch wheel for Windows x64 and CPython 3.11.
+      - torch @ https://download.pytorch.org/whl/cu124/torch-2.6.0%2Bcu124-cp311-cp311-win_amd64.whl
+      - -r requirements.txt
