@@ -145,31 +145,23 @@ python -m pip install lightgbm streamlit
 .\.venv\Scripts\python.exe -m pip install lightgbm streamlit
 ```
 
-### Chọn trình thông dịch và kernel
+### Chạy notebook tuần 1 trong VS Code
 
-1. Trong VS Code, nhấn **Ctrl+Shift+P** và chọn **Python: Select Interpreter**.
-2. Chọn môi trường Conda `ml11` hoặc `.venv\Scripts\python.exe`. Nếu cần nhập đường dẫn thủ công, chạy `python -c "import sys; print(sys.executable)"` trong Anaconda Prompt đã kích hoạt để lấy đường dẫn Python của Conda.
-3. Tạo hoặc mở tệp `.ipynb` trong `notebooks/`, bấm **Select Kernel** và chọn đúng môi trường. Nếu dùng trình duyệt, đăng ký kernel và mở JupyterLab bằng cặp lệnh tương ứng:
+Mỗi thành viên cài hai tiện ích **Python** và **Jupyter** của Microsoft trong VS Code, chuẩn bị thư viện theo mục 5–6 và tải dữ liệu cục bộ theo mục 7. Với Conda, chạy các lệnh sau trong Anaconda Prompt từ thư mục gốc dự án:
 
 ```powershell
-# Conda đã kích hoạt
-python -m ipykernel install --user --name ml11 --display-name "Python (ML11 Conda)"
-python -m jupyterlab
-
-# Python venv
-.\.venv\Scripts\python.exe -m ipykernel install --user --name ml11-venv --display-name "Python (ML11 venv)"
-.\.venv\Scripts\python.exe -m jupyterlab
+conda activate ml11
+python -m pip install jupyterlab==4.5.6 ipykernel==7.2.0
+python -m ipykernel install --user --name ml11 --display-name "Python (ML11)"
+python -m jupyter_client.kernelspecapp list
 ```
 
-Trong notebook, chạy ô sau để xác nhận kernel. Máy CPU thường hiển thị hậu tố `+cpu` và `False`. Máy GPU dùng cấu hình trên sẽ hiển thị `+cu124` và `True`.
+Nếu dùng `.venv`, chạy lệnh cài bằng `.\.venv\Scripts\python.exe` rồi đăng ký bằng `.\.venv\Scripts\python.exe -m ipykernel install --user --name ml11-venv --display-name "Python (ML11 venv)"`.
 
-```python
-import sys
-import torch
-
-print(sys.executable)
-print(torch.__version__, torch.cuda.is_available())
-```
+1. Mở thư mục dự án trong VS Code. Dùng **Ctrl+Shift+P → Python: Select Interpreter** và chọn Conda `ml11` hoặc trình thông dịch `.venv` đã cài thư viện.
+2. Mở [notebook tổng quan dữ liệu tuần 1](notebooks/01_data_overview.ipynb), bấm **Select Kernel → Jupyter Kernel** và chọn **Python (ML11)**. Có thể chọn môi trường Conda ML11 tương ứng từ **Python Environments**. Nếu dùng `.venv`, chọn **Python (ML11 venv)**.
+3. Bấm **Run All** để chạy từ đầu trên máy mình, hoặc **Shift+Enter** để chạy từng ô. Dùng **Ctrl+S** để lưu kết quả trong notebook. Notebook chạy bằng CPU, đọc mỗi phần tối đa 2.048 dòng và quét lại một lượt để sàng lọc giá trị lớn. Có thể mở các bảng mẫu đủ 371 cột và bảng thống kê 370 khách hàng ngay trong notebook.
+4. Kiểm tra nội dung hiển thị và danh sách tệp đã stage trước khi chia sẻ. Dữ liệu đầy đủ nằm trong `data/raw/` và được Git bỏ qua.
 
 ## 7. Tải bộ dữ liệu
 
