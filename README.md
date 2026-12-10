@@ -175,16 +175,16 @@ print(torch.__version__, torch.cuda.is_available())
 
 Tải gói ZIP từ trang [UCI ElectricityLoadDiagrams20112014](https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014). Bộ dữ liệu gồm số đo phụ tải của 370 khách hàng theo chu kỳ 15 phút. ZIP khoảng 249 MB và tệp dữ liệu sau giải nén khoảng 678 MB.
 
-1. Trên trang UCI, chọn **Download** rồi giải nén ZIP.
-2. Chép tệp `LD2011_2014.txt` vào `data/raw/`. Đường dẫn cuối cùng tính từ thư mục gốc là `data/raw/LD2011_2014.txt`.
-3. Chạy hai lệnh sau để xác nhận tệp nằm đúng chỗ và Git bỏ qua tệp:
+Chạy từ thư mục gốc dự án. Script chỉ dùng thư viện chuẩn Python. Lần tải đầu cần khoảng 1 GB dung lượng trống cho ZIP và tệp giải nén.
 
 ```powershell
-Get-Item .\data\raw\LD2011_2014.txt
-git check-ignore data/raw/LD2011_2014.txt
+python scripts/download_data.py
+git check-ignore -v data/raw/LD2011_2014.txt
 ```
 
-Khi đọc bằng Pandas, dùng dấu chấm phẩy để tách cột. Cột đầu là mốc thời gian, các cột sau là phụ tải theo kW. Lưu dữ liệu đã xử lý vào `data/processed/`. Mỗi thành viên tải dữ liệu từ UCI và lưu cục bộ, không đưa tệp dữ liệu lớn lên GitHub.
+Script tải ZIP từ UCI, giải nén `LD2011_2014.txt` vào `data/raw/` và dọn các tệp tạm. Nếu tệp dữ liệu đã có, script chỉ kiểm tra tệp đó. Script đọc từng bản ghi để xác minh số dòng, tên và số cột, định dạng thời gian, bước 15 phút và khả năng đọc mọi giá trị phụ tải dưới dạng số thực hữu hạn. Nếu kiểm tra thất bại, script trả mã lỗi và giữ nguyên tệp có sẵn để đối chiếu.
+
+Có thể tải ZIP thủ công từ trang UCI, đặt `LD2011_2014.txt` vào `data/raw/` rồi chạy cùng lệnh kiểm tra. Git bỏ qua dữ liệu tải về. Xem [Từ điển dữ liệu](docs/data_dictionary.md) để biết cấu trúc và quy ước của tệp gốc.
 
 ## 8. Phân công công việc
 
