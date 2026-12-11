@@ -17,6 +17,17 @@ Dữ liệu gốc nằm ở `data/raw/LD2011_2014.txt`. Tệp văn bản dùng d
 
 Nguồn và giấy phép CC BY 4.0. Trindade, A. (2015). [ElectricityLoadDiagrams20112014, UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014). [DOI 10.24432/C58C86](https://doi.org/10.24432/C58C86).
 
+## Chỉ tiêu kiểm tra và quy ước phân tích tuần 1
+
+| Chỉ tiêu | Định nghĩa và kết quả trên tệp gốc |
+| --- | --- |
+| Giá trị thiếu | Ký hiệu trống hoặc ký hiệu thiếu khi đọc văn bản, phân biệt với ô sai kiểu, số vô hạn và số âm. Kiểm tra không phát hiện ô thiếu hay mốc thiếu trên lưới 15 phút. |
+| Số 0 trước, trong và sau | So mốc với số đo hữu hạn khác 0 đầu tiên và cuối cùng của từng mã. Có 10.457.342 số 0 (20,1511%), gồm 9.958.262 trước, 418.128 trong và 80.952 sau khoảng giữa hai số đo khác 0. Các biên này là mốc quan sát. |
+| Cửa sổ so sánh | 348 mã có hai biên khác 0 bao phủ năm 2014 và đủ số đo hữu hạn. Phân tích lịch toàn kỳ dùng nhóm cố định 157 mã có số khác 0 trong ngày đầu và ngày cuối, cùng các mốc hữu hạn. |
+| Ngoại lai tiềm năng | Hai ngưỡng Q1 − 1,5 × IQR và Q3 + 1,5 × IQR được tính theo từng mã trên số đo hữu hạn, có cả số 0. Cờ đánh dấu 1.000.549 số đo ở 256 chuỗi. |
+| Giờ mùa hè | Tháng 3 có 0/16 mốc toàn 0 khi đọc nhãn đầu khoảng và 0/16 khi đọc nhãn cuối khoảng trong dải 01:00–02:00. Tháng 10 cần kiểm tra quy ước gom điện năng của giờ lặp theo tài liệu UCI. |
+| Quy đổi công suất và điện năng | Một số đo kW nhân 0,25 giờ cho kWh. Giờ thường đủ bốn mốc có điện năng bằng tổng bốn giá trị kWh và công suất trung bình bằng trung bình bốn số kW. Phân nhóm theo lịch trong Notebook giả định nhãn là cuối khoảng. |
+
 ## Danh mục đầy đủ theo thứ tự trong tệp
 
 Timestamp (Mốc thời gian) có tiêu đề rỗng. Load (Phụ tải điện) là công suất kW theo khoảng 15 phút. Kiểu datetime64[ns] biểu diễn ngày giờ với độ phân giải nano giây; float64 biểu diễn số thực 64 bit. Miền nghiệp vụ của phụ tải là số thực hữu hạn không âm. Tệp quan sát có khoảng 0–192.800 kW tính chung các chuỗi; giá trị lớn nhất quan sát được chưa phải giới hạn cho dự báo. Các mã không cung cấp danh tính, địa chỉ hoặc loại khách hàng.
