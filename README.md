@@ -186,6 +186,19 @@ Script tải ZIP từ UCI, giải nén `LD2011_2014.txt` vào `data/raw/` và d�
 
 Có thể tải ZIP thủ công từ trang UCI, đặt `LD2011_2014.txt` vào `data/raw/` rồi chạy cùng lệnh kiểm tra. Git bỏ qua dữ liệu tải về. Xem [Từ điển dữ liệu](docs/data_dictionary.md) để biết cấu trúc và quy ước của tệp gốc.
 
+Sau khi dữ liệu đã sẵn sàng, chạy bước khai phá dữ liệu và tiền xử lý theo giờ:
+
+```powershell
+.\.venv\Scripts\python.exe src/eda.py
+```
+
+Kết quả gồm:
+
+- Dữ liệu theo giờ: `data/processed/electricity_hourly.parquet`
+- Biểu đồ EDA: `outputs/`
+- Báo cáo Markdown: `note/EDA_REPORT.md`
+- Notebook khám phá: `notebooks/01_eda.ipynb`
+
 ## 8. Phân công công việc
 
 | Thành viên | Phụ trách |
