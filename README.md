@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Hoàn thành | Chốt mục tiêu dự báo 24 giá trị công suất theo giờ cho mỗi điểm đo và khoảng dự báo 80% | [Báo cáo tuần 1](docs/Bao_cao_tuan_1_ML11.docx) |
 | Hoàn thành | Tải và kiểm tra dữ liệu UCI gồm 140.256 mốc, một cột thời gian và 370 chuỗi phụ tải | [Notebook đã chạy](notebooks/01_data_overview.ipynb) |
-| Hoàn thành | Lập từ điển đủ 371 cột | [Từ điển dữ liệu](data_dictionary.md) |
+| Hoàn thành | Lập từ điển đủ 371 cột | [Từ điển dữ liệu](docs/data_dictionary.md) |
 | Hoàn thành | Chuẩn bị kho mã, cấu hình môi trường và mã tải, kiểm tra dữ liệu | [Cấu hình môi trường](environment.yml) · [Thư mục tiện ích](scripts/) |
 | Hoàn thành | Phân tích khám phá sơ bộ và lưu kết quả thực thi | 26 ô mã, 32 bảng và 15 hình trong 66,47 giây. Xem mục 15. |
 
@@ -28,7 +28,7 @@ ML11 dự báo phụ tải điện của từng khách hàng trong 24 giờ ti�
 
 > **Phạm vi ML11 đã chốt cho phiên bản hiện tại.** Nhóm dự báo **24 giá trị công suất trung bình theo giờ (kW)** cho mỗi khách hàng trong 24 giờ tiếp theo, kèm **khoảng dự báo 80% cho từng giờ**. Bước 15 phút ở đoạn trên mô tả dữ liệu nguồn. Phương án trả 96 giá trị là phương án từng được cân nhắc.
 
-**Mục tiêu đề xuất tuần 1.** Dự báo công suất trung bình theo giờ cho từng khách hàng, đánh giá sai số và độ bao phủ khoảng dự báo 80%, rồi phát cảnh báo khi số đo thực nằm ngoài khoảng. Xem [báo cáo Word tuần 1](docs/Bao_cao_tuan_1_ML11.docx) và [từ điển dữ liệu đầy đủ](data_dictionary.md).
+**Mục tiêu đề xuất tuần 1.** Dự báo công suất trung bình theo giờ cho từng khách hàng, đánh giá sai số và độ bao phủ khoảng dự báo 80%, rồi phát cảnh báo khi số đo thực nằm ngoài khoảng. Xem [báo cáo Word tuần 1](docs/Bao_cao_tuan_1_ML11.docx) và [từ điển dữ liệu đầy đủ](docs/data_dictionary.md).
 
 ## 2. Công nghệ sử dụng
 
@@ -53,8 +53,8 @@ ML11-Electricity-Forecasting/
 ├── data/
 │   ├── raw/ (tệp LD2011_2014.txt lưu cục bộ)
 │   └── processed/
-├── data_dictionary.md
 ├── docs/
+│   ├── data_dictionary.md
 │   └── Bao_cao_tuan_1_ML11.docx
 ├── notebooks/
 │   └── 01_data_overview.ipynb
@@ -216,7 +216,7 @@ git check-ignore -v data/raw/LD2011_2014.txt
 
 Script tải ZIP từ UCI, giải nén `LD2011_2014.txt` vào `data/raw/` và dọn các tệp tạm. Nếu tệp dữ liệu đã có, script chỉ kiểm tra tệp đó. Script đọc từng bản ghi để xác minh số dòng, tên và số cột, định dạng thời gian, bước 15 phút và khả năng đọc mọi giá trị phụ tải dưới dạng số thực hữu hạn. Nếu kiểm tra thất bại, script trả mã lỗi và giữ nguyên tệp có sẵn để đối chiếu.
 
-Có thể tải ZIP thủ công từ trang UCI, đặt `LD2011_2014.txt` vào `data/raw/` rồi chạy cùng lệnh kiểm tra. Git bỏ qua dữ liệu tải về. Xem [Từ điển dữ liệu](data_dictionary.md) để biết cấu trúc và quy ước của tệp gốc.
+Có thể tải ZIP thủ công từ trang UCI, đặt `LD2011_2014.txt` vào `data/raw/` rồi chạy cùng lệnh kiểm tra. Git bỏ qua dữ liệu tải về. Xem [Từ điển dữ liệu](docs/data_dictionary.md) để biết cấu trúc và quy ước của tệp gốc.
 
 ## 8. Phân công công việc
 
@@ -293,7 +293,7 @@ Các số đo ở mục này ghi lại bản tối ưu đầu tiên. Xem mục 1
 | --- | --- |
 | Phát biểu bài toán | [Notebook tổng quan](notebooks/01_data_overview.ipynb) và [báo cáo Word](docs/Bao_cao_tuan_1_ML11.docx). |
 | Dữ liệu đã tải | 710.998.915 byte (678,06 MiB), 140.256 dòng × 371 cột. Chạy `python scripts/download_data.py` để kiểm tra tệp hiện có hoặc tải nếu chưa có. |
-| Từ điển dữ liệu | [Danh mục đầy đủ 371 cột](data_dictionary.md). |
+| Từ điển dữ liệu | [Danh mục đầy đủ 371 cột](docs/data_dictionary.md). |
 | Kho Git | [Kho ML11 trên GitHub](https://github.com/hai12354/ML11-Electricity-Forecasting). Tệp gốc để cục bộ tại `data/raw/LD2011_2014.txt`. |
 
 Kiểm tra toàn tệp không phát hiện ô thiếu, sai kiểu, giá trị âm hoặc vô hạn, dòng hoặc mốc trùng, hay gián đoạn trên lưới 15 phút. Có **10.457.342 ô bằng 0 (20,1511%)**; cả 370 chuỗi đều có số đo khác 0. Có **150.755 điểm vượt ngưỡng sàng lọc ở 312 chuỗi**; đây là ứng viên kiểm tra, có thể gồm các đỉnh tải thật. Tuần 1 chưa thực hiện tiền xử lý chính thức, chia tập hoặc huấn luyện.
@@ -316,4 +316,4 @@ Bản hiện tại của [Notebook tổng quan](notebooks/01_data_overview.ipynb
 - Phương pháp khoảng tứ phân vị (IQR) đánh dấu **1.000.549 số đo ở 256 chuỗi** bằng ngưỡng 1,5 × IQR. Con số ở mục 13 là kết quả của tiêu chí sàng lọc trước đây.
 - So sánh theo cùng cửa sổ năm 2014 có 348 điểm đo đủ điều kiện. Trong nhóm cố định 157 điểm đo, giờ 17:00 có tổng tải trung bình cao nhất (137.858,41 kW), giờ 03:00 thấp nhất (64.329,41 kW). Cách gán theo ngày bắt đầu khoảng dựa trên giả định nhãn cuối khoảng.
 - Chạy toàn bộ bằng Python 3.11.18 trong môi trường Conda `ml11`. Lần kiểm thử đã lưu **26 ô mã, 32 bảng và 15 hình** trong 66,47 giây trong Notebook, gồm 40,71 giây đọc và 8,24 giây tổng hợp. Tệp gốc được đọc một lượt theo từng phần. Thư mục tạm của hệ điều hành cần khoảng 395,93 MiB trống cho phân vị chính xác.
-- Tuần 2 ưu tiên xác nhận nhãn giờ và giờ mùa hè, kiểm tra các đoạn 0 và đỉnh, xác minh tổng hợp theo giờ và chốt cách chia theo thời gian. Chi tiết ở [từ điển dữ liệu](data_dictionary.md) và [báo cáo tuần 1](docs/Bao_cao_tuan_1_ML11.docx).
+- Tuần 2 ưu tiên xác nhận nhãn giờ và giờ mùa hè, kiểm tra các đoạn 0 và đỉnh, xác minh tổng hợp theo giờ và chốt cách chia theo thời gian. Chi tiết ở [từ điển dữ liệu](docs/data_dictionary.md) và [báo cáo tuần 1](docs/Bao_cao_tuan_1_ML11.docx).
