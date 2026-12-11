@@ -229,3 +229,8 @@ __marimo__/
 !/data/processed/.gitkeep
 /outputs/*
 !/outputs/.gitkeep
+
+# ML11: tệp làm việc cục bộ
+/.vscode/
+*.tmp
+~$*.docx

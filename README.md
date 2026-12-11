@@ -1,8 +1,34 @@
 # ML11 — Dự báo phụ tải điện 24 giờ tới
 
+## Tiến độ hiện tại
+
+**Tuần 1 đã có đủ bốn sản phẩm chuyên môn.** Phần xác nhận môi trường và quy trình GitHub của cả nhóm vẫn đang mở.
+
+| Trạng thái | Công việc | Minh chứng |
+| --- | --- | --- |
+| Hoàn thành | Chốt mục tiêu dự báo 24 giá trị công suất theo giờ cho mỗi điểm đo và khoảng dự báo 80% | [Báo cáo tuần 1](docs/Bao_cao_tuan_1_ML11.docx) |
+| Hoàn thành | Tải và kiểm tra dữ liệu UCI gồm 140.256 mốc, một cột thời gian và 370 chuỗi phụ tải | [Notebook đã chạy](notebooks/01_data_overview.ipynb) |
+| Hoàn thành | Lập từ điển đủ 371 cột | [Từ điển dữ liệu](docs/data_dictionary.md) |
+| Hoàn thành | Chuẩn bị kho mã, cấu hình môi trường và mã tải, kiểm tra dữ liệu | [Cấu hình môi trường](environment.yml) · [Thư mục tiện ích](scripts/) |
+| Hoàn thành | Phân tích khám phá sơ bộ và lưu kết quả thực thi | 26 ô mã, 32 bảng và 15 hình trong 66,47 giây. Xem mục 15. |
+
+### Tuần 1 còn cần xác nhận
+
+- [ ] Xác nhận cả ba thành viên đã kiểm tra môi trường trên máy sẽ dùng, mở được Notebook bằng Python 3.11 và đọc được tệp dữ liệu cục bộ.
+- [ ] Xác nhận cả nhóm đã thống nhất cách tạo nhánh, mở yêu cầu gộp mã (Pull Request) và duyệt thay đổi theo mục 9.
+
+### Các bước tiếp theo
+
+- **Tuần 2:** Xác minh nhãn khoảng đo và quy ước giờ mùa hè, rà soát đoạn 0 và đỉnh tải, kiểm tra tổng hợp theo giờ, chia tập theo thời gian và xây dựng dự báo cơ sở. Dùng kết quả phân tích sơ bộ tuần 1 để đối chiếu.
+- **Tuần 3–5:** Tạo đặc trưng, phân cụm, huấn luyện và đánh giá mô hình, rồi xây dựng bảng điều khiển dự báo.
+
 ## 1. Giới thiệu đề tài
 
 ML11 dự báo phụ tải điện của từng khách hàng trong 24 giờ tiếp theo từ lịch sử tiêu thụ. Nhóm sẽ xây dựng quy trình từ xử lý chuỗi thời gian đến so sánh mô hình và trình bày dự báo trên dashboard. Dữ liệu gốc có độ phân giải 15 phút. Nếu giữ độ phân giải này, mỗi lần dự báo trả về 96 giá trị cho mỗi khách hàng.
+
+> **Phạm vi ML11 đã chốt cho phiên bản hiện tại.** Nhóm dự báo **24 giá trị công suất trung bình theo giờ (kW)** cho mỗi khách hàng trong 24 giờ tiếp theo, kèm **khoảng dự báo 80% cho từng giờ**. Bước 15 phút ở đoạn trên mô tả dữ liệu nguồn. Phương án trả 96 giá trị là phương án từng được cân nhắc.
+
+**Mục tiêu đề xuất tuần 1.** Dự báo công suất trung bình theo giờ cho từng khách hàng, đánh giá sai số và độ bao phủ khoảng dự báo 80%, rồi phát cảnh báo khi số đo thực nằm ngoài khoảng. Xem [báo cáo Word tuần 1](docs/Bao_cao_tuan_1_ML11.docx) và [từ điển dữ liệu đầy đủ](docs/data_dictionary.md).
 
 ## 2. Công nghệ sử dụng
 
@@ -10,6 +36,8 @@ ML11 dự báo phụ tải điện của từng khách hàng trong 24 giờ ti�
 | --- | --- |
 | Python 3.11 | Môi trường chung của nhóm |
 | Pandas, NumPy | Đọc dữ liệu, xử lý thời gian và tính toán |
+| tqdm | Hiển thị tiến độ đọc từng phần và tính thống kê |
+| python-docx | Tạo báo cáo Word tuần 1. Gói này chỉ dùng khi tạo báo cáo |
 | Scikit-learn, LightGBM | Phân cụm K-Means, mô hình học máy và đánh giá |
 | Statsmodels | Phân tích chuỗi thời gian và xây dựng mô hình cơ sở |
 | PyTorch, CUDA | Phát triển mô hình học sâu, tăng tốc trên GPU NVIDIA |
@@ -23,12 +51,17 @@ LightGBM và Streamlit thuộc các phần việc tiếp theo. Lệnh cài hai g
 ```text
 ML11-Electricity-Forecasting/
 ├── data/
-│   ├── raw/
+│   ├── raw/ (tệp LD2011_2014.txt lưu cục bộ)
 │   └── processed/
+├── docs/
+│   ├── data_dictionary.md
+│   └── Bao_cao_tuan_1_ML11.docx
 ├── notebooks/
+│   └── 01_data_overview.ipynb
 ├── outputs/
 ├── scripts/
-│   └── check_environment.py
+│   ├── check_environment.py
+│   └── download_data.py
 ├── src/
 ├── .gitignore
 ├── environment.yml
@@ -41,9 +74,10 @@ ML11-Electricity-Forecasting/
 | `data/` | Dữ liệu cục bộ của dự án |
 | `data/raw/` | Dữ liệu UCI nguyên bản sau khi giải nén |
 | `data/processed/` | Dữ liệu sạch và dữ liệu trung gian |
+| `docs/` | Từ điển dữ liệu và báo cáo đề xuất tuần 1 |
 | `notebooks/` | Notebook khám phá dữ liệu, thử nghiệm và đánh giá |
 | `outputs/` | Biểu đồ, dự báo và mô hình lưu cục bộ |
-| `scripts/` | Lệnh chạy độc lập, hiện có bài kiểm tra môi trường |
+| `scripts/` | Lệnh tải và xác minh dữ liệu, cùng bài kiểm tra môi trường |
 | `src/` | Mã Python dùng chung cho các bước xử lý và mô hình |
 
 Các thư mục trống được giữ bằng `.gitkeep`. `requirements.txt` liệt kê thư viện Python. `environment.yml` mô tả cấu hình Conda cho Windows x64 có GPU NVIDIA, dùng bản CUDA 12.4.
@@ -59,6 +93,8 @@ code .
 ```
 
 Nếu Terminal chưa nhận lệnh `code`, mở VS Code, chọn **File → Open Folder** và chọn thư mục vừa clone. Cài hai tiện ích **Python** và **Jupyter** của Microsoft. Chạy các lệnh còn lại từ thư mục gốc của dự án.
+
+Trong thời gian nhánh tuần 1 chờ gộp, chuyển sang bản có đủ sản phẩm bằng `git switch --track origin/week-1/data-overview` sau khi clone. Nếu nhánh đã tồn tại cục bộ, dùng `git switch week-1/data-overview`.
 
 ## 5. Cài đặt môi trường
 
@@ -145,35 +181,31 @@ python -m pip install lightgbm streamlit
 .\.venv\Scripts\python.exe -m pip install lightgbm streamlit
 ```
 
-### Chọn trình thông dịch và kernel
+### Chạy notebook tuần 1 trong VS Code
 
-1. Trong VS Code, nhấn **Ctrl+Shift+P** và chọn **Python: Select Interpreter**.
-2. Chọn môi trường Conda `ml11` hoặc `.venv\Scripts\python.exe`. Nếu cần nhập đường dẫn thủ công, chạy `python -c "import sys; print(sys.executable)"` trong Anaconda Prompt đã kích hoạt để lấy đường dẫn Python của Conda.
-3. Tạo hoặc mở tệp `.ipynb` trong `notebooks/`, bấm **Select Kernel** và chọn đúng môi trường. Nếu dùng trình duyệt, đăng ký kernel và mở JupyterLab bằng cặp lệnh tương ứng:
+Mỗi thành viên cài hai tiện ích **Python** và **Jupyter** của Microsoft trong VS Code, chuẩn bị thư viện theo mục 5–6 và tải dữ liệu cục bộ theo mục 7. Với Conda, chạy các lệnh sau trong Anaconda Prompt từ thư mục gốc dự án:
 
 ```powershell
-# Conda đã kích hoạt
-python -m ipykernel install --user --name ml11 --display-name "Python (ML11 Conda)"
-python -m jupyterlab
-
-# Python venv
-.\.venv\Scripts\python.exe -m ipykernel install --user --name ml11-venv --display-name "Python (ML11 venv)"
-.\.venv\Scripts\python.exe -m jupyterlab
+conda activate ml11
+python -m pip install jupyterlab==4.5.6 ipykernel==7.2.0
+python -m ipykernel install --user --name ml11 --display-name "Python (ML11)"
+python -m jupyter_client.kernelspecapp list
 ```
 
-Trong notebook, chạy ô sau để xác nhận kernel. Máy CPU thường hiển thị hậu tố `+cpu` và `False`. Máy GPU dùng cấu hình trên sẽ hiển thị `+cu124` và `True`.
+Nếu dùng `.venv`, chạy lệnh cài bằng `.\.venv\Scripts\python.exe` rồi đăng ký bằng `.\.venv\Scripts\python.exe -m ipykernel install --user --name ml11-venv --display-name "Python (ML11 venv)"`.
 
-```python
-import sys
-import torch
+1. Mở thư mục dự án trong VS Code. Dùng **Ctrl+Shift+P → Python: Select Interpreter** và chọn Conda `ml11` hoặc trình thông dịch `.venv` đã cài thư viện.
+2. Mở [notebook tổng quan dữ liệu tuần 1](notebooks/01_data_overview.ipynb), bấm **Select Kernel → Jupyter Kernel** và chọn **Python (ML11)**. Có thể chọn môi trường Conda ML11 tương ứng từ **Python Environments**. Nếu dùng `.venv`, chọn **Python (ML11 venv)**.
+3. Bấm **Run All** để chạy từ đầu trên máy mình, hoặc **Shift+Enter** để chạy từng ô. Dùng **Ctrl+S** để lưu kết quả trong notebook. Notebook chạy bằng CPU, đọc mỗi phần tối đa 2.048 dòng. Các bảng mẫu hiển thị mốc thời gian và sáu khách hàng đại diện; lượt kiểm tra xét đủ 371 cột. Có thể mở bảng thống kê 370 khách hàng ngay trong notebook.
+4. Kiểm tra nội dung hiển thị và danh sách tệp đã stage trước khi chia sẻ. Dữ liệu đầy đủ nằm trong `data/raw/` và được Git bỏ qua.
 
-print(sys.executable)
-print(torch.__version__, torch.cuda.is_available())
-```
+Nếu tệp mở dưới dạng văn bản, dùng **Reopen Editor With… → Jupyter Notebook**. Nếu chưa thấy kernel, kiểm tra phần mở rộng Python và Jupyter đã bật, rồi chạy `python -m jupyter_client.kernelspecapp list` từ đúng môi trường Python. `data/raw/LD2011_2014.txt` phải có trên máy trước khi bấm **Run All**. Bản notebook hiện tại dùng khoảng **395,93 MiB** dung lượng tạm trong lúc tính thống kê.
 
 ## 7. Tải bộ dữ liệu
 
 Tải gói ZIP từ trang [UCI ElectricityLoadDiagrams20112014](https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014). Bộ dữ liệu gồm số đo phụ tải của 370 khách hàng theo chu kỳ 15 phút. ZIP khoảng 249 MB và tệp dữ liệu sau giải nén khoảng 678 MB.
+
+Artur Trindade công bố bộ dữ liệu năm 2015 theo giấy phép **CC BY 4.0 (Ghi công 4.0 Quốc tế)**. Tệp đo công suất theo giờ địa phương Bồ Đào Nha, từ **01/01/2011 00:15** đến **01/01/2015 00:00**, đơn vị **kW**. Tiêu đề cột thời gian để rỗng, các cột phụ tải giữ tên `MT_001`–`MT_370`. Tệp dùng dấu chấm phẩy để tách cột và dấu phẩy thập phân.
 
 Chạy từ thư mục gốc dự án. Script chỉ dùng thư viện chuẩn Python. Lần tải đầu cần khoảng 1 GB dung lượng trống cho ZIP và tệp giải nén.
 
@@ -249,7 +281,52 @@ Kết quả gồm:
 
 - [x] **Tuần 1.** Tạo cấu trúc dự án, chuẩn bị môi trường Python 3.11 và kiểm tra CPU, GPU, Jupyter.
 - [ ] **Tuần 1.** Ba thành viên tự kiểm tra môi trường trên máy sẽ dùng và thống nhất quy trình GitHub.
-- [ ] **Tuần 2.** Tải bộ dữ liệu, thực hiện EDA, xử lý mốc thời gian, chia tập theo thời gian và xây dựng mô hình cơ sở.
+- [ ] **Tuần 2.** Dùng bộ dữ liệu đã tải để thực hiện EDA, xử lý mốc thời gian, chia tập theo thời gian và xây dựng mô hình cơ sở.
 - [ ] **Tuần 3.** Tạo đặc trưng trễ và đặc trưng lịch, phân cụm K-Means, huấn luyện và đánh giá các mô hình học máy.
 - [ ] **Tuần 4.** Thử mô hình học sâu, so sánh với mô hình cơ sở và mô hình học máy trên cùng tập kiểm tra.
 - [ ] **Tuần 5.** Hoàn thiện dashboard, tài liệu tái lập kết quả và nội dung trình bày.
+
+## 12. Cập nhật notebook tuần 1
+
+Các số đo ở mục này ghi lại bản tối ưu đầu tiên. Xem mục 13 để chạy và đối chiếu bản nghiệm thu hiện tại.
+
+- Notebook chia nhỏ các ô kiểm tra và trình bày ví dụ đọc số đo, quy đổi kWh, diễn giải thống kê và quy trình dự báo theo giờ.
+- Cài thêm tqdm (thư viện hiển thị thanh tiến độ) nếu môi trường ML11 được tạo trước bản cập nhật:
+
+  ```powershell
+  python -m pip install tqdm==4.70.1
+  ```
+
+- Run All (Chạy tất cả) hiển thị tiến độ, số phần đã đọc và thời gian còn lại ước tính. Notebook dùng bộ đọc số cho tệp sạch và chỉ quét thêm lượt để đếm chính xác các điểm vượt ngưỡng đã tính. Bảng cuối ghi thời gian thực thi thực tế.
+- Lần kiểm thử trong VS Code với kernel Python (ML11): 17 ô mã chạy thành công, tổng thời gian trong notebook **41,17 giây**. Lượt kiểm tra đọc 69 phần trong **21,33 giây**, lượt đếm vượt ngưỡng đọc 69 phần trong **14,55 giây**.
+
+## 13. Nghiệm thu bốn đầu việc tuần 1
+
+| Đầu việc | Sản phẩm và cách kiểm tra |
+| --- | --- |
+| Phát biểu bài toán | [Notebook tổng quan](notebooks/01_data_overview.ipynb) và [báo cáo Word](docs/Bao_cao_tuan_1_ML11.docx). |
+| Dữ liệu đã tải | 710.998.915 byte (678,06 MiB), 140.256 dòng × 371 cột. Chạy `python scripts/download_data.py` để kiểm tra tệp hiện có hoặc tải nếu chưa có. |
+| Từ điển dữ liệu | [Danh mục đầy đủ 371 cột](docs/data_dictionary.md). |
+| Kho Git | [Kho ML11 trên GitHub](https://github.com/hai12354/ML11-Electricity-Forecasting). Tệp gốc để cục bộ tại `data/raw/LD2011_2014.txt`. |
+
+Kiểm tra toàn tệp không phát hiện ô thiếu, sai kiểu, giá trị âm hoặc vô hạn, dòng hoặc mốc trùng, hay gián đoạn trên lưới 15 phút. Có **10.457.342 ô bằng 0 (20,1511%)**; cả 370 chuỗi đều có số đo khác 0. Có **150.755 điểm vượt ngưỡng sàng lọc ở 312 chuỗi**; đây là ứng viên kiểm tra, có thể gồm các đỉnh tải thật. Tuần 1 chưa thực hiện tiền xử lý chính thức, chia tập hoặc huấn luyện.
+
+Bản nghiệm thu chạy đủ **21 ô mã** bằng kernel Python (ML11) trong **22,45 giây** tính trong notebook. Đỉnh bộ nhớ thường trú của tiến trình kernel đo được là **582,09 MiB**. Bản này đọc tệp gốc một lượt, dùng vùng lưu tạm để tính tứ phân vị chính xác và đếm điểm vượt ngưỡng theo từng khách hàng. Cài thư viện theo `requirements.txt` rồi mở project trong VS Code, chọn **Python (ML11)** và bấm **Run All**. Kết quả đo ở mục 12 thuộc bản trước.
+
+## 14. Changelog (Lịch sử cập nhật)
+
+### 2026-12-11 — Bàn giao tuần 1
+
+- Rà soát hướng dẫn tái lập: chọn trình thông dịch và kernel trong VS Code, vị trí tệp dữ liệu cục bộ, dung lượng tạm và nhánh chứa sản phẩm.
+- Ghi nhận kết quả kiểm tra chất lượng cùng các sản phẩm đã nghiệm thu ở mục 13. Báo cáo Word đã mở thử trong Microsoft Word và phân trang thành hai trang A4.
+
+
+## 15. Notebook phân tích dữ liệu tuần 1
+
+Bản hiện tại của [Notebook tổng quan](notebooks/01_data_overview.ipynb) bổ sung thống kê mô tả cho 370 điểm đo, kiểm tra dữ liệu theo từng cột, phân tích tải theo lịch, so sánh các chuỗi trên cùng cửa sổ năm 2014 và phân tích tương quan Pearson của 10 chuỗi đại diện. Mục 12–14 lưu kết quả của các bản trước.
+
+- Tệp gốc có 140.256 dòng và 371 cột. Có **10.457.342 số 0 (20,1511%)**, gồm 9.958.262 trước, 418.128 trong và 80.952 sau khoảng giữa hai số đo khác 0. Không phát hiện ô thiếu, dòng trùng hay mốc thiếu trên lưới 15 phút.
+- Phương pháp khoảng tứ phân vị (IQR) đánh dấu **1.000.549 số đo ở 256 chuỗi** bằng ngưỡng 1,5 × IQR. Con số ở mục 13 là kết quả của tiêu chí sàng lọc trước đây.
+- So sánh theo cùng cửa sổ năm 2014 có 348 điểm đo đủ điều kiện. Trong nhóm cố định 157 điểm đo, giờ 17:00 có tổng tải trung bình cao nhất (137.858,41 kW), giờ 03:00 thấp nhất (64.329,41 kW). Cách gán theo ngày bắt đầu khoảng dựa trên giả định nhãn cuối khoảng.
+- Chạy toàn bộ bằng Python 3.11.18 trong môi trường Conda `ml11`. Lần kiểm thử đã lưu **26 ô mã, 32 bảng và 15 hình** trong 66,47 giây trong Notebook, gồm 40,71 giây đọc và 8,24 giây tổng hợp. Tệp gốc được đọc một lượt theo từng phần. Thư mục tạm của hệ điều hành cần khoảng 395,93 MiB trống cho phân vị chính xác.
+- Tuần 2 ưu tiên xác nhận nhãn giờ và giờ mùa hè, kiểm tra các đoạn 0 và đỉnh, xác minh tổng hợp theo giờ và chốt cách chia theo thời gian. Chi tiết ở [từ điển dữ liệu](docs/data_dictionary.md) và [báo cáo tuần 1](docs/Bao_cao_tuan_1_ML11.docx).
