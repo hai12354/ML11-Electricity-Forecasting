@@ -1,0 +1,16 @@
+Đã dọn ngày 15/12/2026, chỉ gồm sản phẩm tạm của phiên thực hiện.
+outputs/overview.ipynb (bản thực thi trung gian của sổ 01)
+outputs/pdf0.png, pdf2.png, pdf11.png, pdf18.png, pdf24.png, pdf25.png
+outputs/app.log, books.log, finalcheck.log, qa.log, resume.log, server.log, tests.log, tests2.log
+outputs/pytest1
+outputs/pytest-1797312124117898300
+outputs/pytest-1797312380299706200
+outputs/pytest-1797312441305430400
+outputs/ipy
+outputs/mpl
+src/__pycache__
+scripts/__pycache__
+tests/__pycache__
+.pytest_cache
+results/smoke/audit.json, hourly.parquet, meters.csv (kiểm tra sơ bộ đọc 4096 dòng, không dùng cho kết quả thử toàn quy trình)
+Giữ outputs/full.log và outputs/smoke.log, dữ liệu gốc, kết quả thử toàn quy trình, dữ liệu giờ, mô hình, dự báo, thư viện .packages và kho dự phòng .checkpoint.

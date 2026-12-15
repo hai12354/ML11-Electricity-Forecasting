@@ -1,0 +1,66 @@
+[
+  {
+    "file": "01_data_overview.ipynb",
+    "code": 26,
+    "tables": 32,
+    "figures": 15,
+    "markdown": 49,
+    "missing": []
+  },
+  {
+    "file": "02_eda_preprocessing.ipynb",
+    "code": 12,
+    "tables": 5,
+    "figures": 5,
+    "markdown": 11,
+    "missing": []
+  },
+  {
+    "file": "03_features_clusters.ipynb",
+    "code": 8,
+    "tables": 3,
+    "figures": 4,
+    "markdown": 7,
+    "missing": []
+  },
+  {
+    "file": "04_baselines_ml.ipynb",
+    "code": 8,
+    "tables": 3,
+    "figures": 3,
+    "markdown": 7,
+    "missing": []
+  },
+  {
+    "file": "05_deep_learning.ipynb",
+    "code": 4,
+    "tables": 1,
+    "figures": 1,
+    "markdown": 3,
+    "missing": []
+  },
+  {
+    "file": "06_walk_ablation.ipynb",
+    "code": 8,
+    "tables": 4,
+    "figures": 3,
+    "markdown": 7,
+    "missing": []
+  },
+  {
+    "file": "07_interval_evaluation.ipynb",
+    "code": 8,
+    "tables": 3,
+    "figures": 3,
+    "markdown": 7,
+    "missing": []
+  },
+  {
+    "file": "08_errors_conclusion.ipynb",
+    "code": 8,
+    "tables": 3,
+    "figures": 4,
+    "markdown": 7,
+    "missing": []
+  }
+]

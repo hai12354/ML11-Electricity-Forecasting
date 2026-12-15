@@ -1,0 +1,14 @@
+{
+  "slides": 15,
+  "docx_tables": 10,
+  "docx_images": 22,
+  "books": 8,
+  "code": 82,
+  "tables": 54,
+  "figures": 38,
+  "markdown": 98,
+  "pdf": {
+    "pages": 26,
+    "images": 22
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "config": {
+    "seed": 110,
+    "backend": "cpu",
+    "smoke": false,
+    "code": {
+      "src\\data.py": "ecb1477450261f0d3335b73e5e9797450d94ddfd4fa5277aea88274635de7722",
+      "src\\features.py": "0fc8367ed59488791e7c6def587040b85dca6c02a200d8f7a5ece3f470c8534e",
+      "src\\train.py": "f7a22ab27cfed259c339399c87c3c1b903b00afb906f47dec5e7e33c55424483",
+      "src\\metrics.py": "08d1921cb387e62c0738c5080ce169638f0b4567a3f3f3f8a8a5518b69d95e65",
+      "src\\neural.py": "4c8efdf7c0e90c00613da50e4de8ff353f9a63b21710ea55d74fee6302400558"
+    },
+    "data": "6a8cb6f81469cc943e8ef53f8df7d7d0dab148c1876e50308e4e20ae52899326",
+    "boundaries": [
+      "2014-04-01",
+      "2014-07-01",
+      "2014-09-01",
+      "2014-11-01"
+    ],
+    "selection": "minimum validation micro MAE",
+    "stride": 3
+  },
+  "winner": "Hist31",
+  "models": [
+    {
+      "model": "Naive",
+      "seconds": 0,
+      "params": "fixed",
+      "MAE": 310.463425910319,
+      "MSE": 8357515.3137666825,
+      "RMSE": 2890.9367536780674,
+      "WAPE": 41.98461793796622,
+      "MASE": 4.42490630185003,
+      "R2": 0.6681137819076062,
+      "bias": -149.37669982049397
+    },
+    {
+      "model": "S24",
+      "seconds": 0,
+      "params": "fixed",
+      "MAE": 55.057078579230335,
+      "MSE": 250902.86192431752,
+      "RMSE": 500.9020482333023,
+      "WAPE": 7.445483802646977,
+      "MASE": 0.9924414989117885,
+      "R2": 0.9900363686064142,
+      "bias": -1.6461385511033197
+    },
+    {
+      "model": "S168",
+      "seconds": 0,
+      "params": "fixed",
+      "MAE": 71.45035756476454,
+      "MSE": 604853.5256786081,
+      "RMSE": 777.7232963455629,
+      "WAPE": 9.662381180945436,
+      "MASE": 1.2023508350741776,
+      "R2": 0.9759805945187254,
+      "bias": -13.427466332982165
+    },
+    {
+      "model": "ETS0.05",
+      "seconds": 0.1929442000000563,
+      "params": "{'alpha': 0.05, 'gamma': 0.15}",
+      "MAE": 57.65183421429789,
+      "MSE": 252032.54703202916,
+      "RMSE": 502.02843249364787,
+      "WAPE": 7.796378030078986,
+      "MASE": 0.9628509393465317,
+      "R2": 0.9899915075557362,
+      "bias": -0.08923489141740586
+    },
+    {
+      "model": "ETS0.2",
+      "seconds": 0.1909572999993543,
+      "params": "{'alpha': 0.2, 'gamma': 0.15}",
+      "MAE": 63.450821074897874,
+      "MSE": 313548.6071488495,
+      "RMSE": 559.9541116456326,
+      "WAPE": 8.580587142813268,
+      "MASE": 1.0167803795549701,
+      "R2": 0.9875486364657501,
+      "bias": 5.4544827213470946
+    },
+    {
+      "model": "Ridge100",
+      "seconds": 0.3775445999999647,
+      "params": "100",
+      "MAE": 60.09123657066345,
+      "MSE": 293971.9748575682,
+      "RMSE": 542.1918247793564,
+      "WAPE": 8.126263508952,
+      "MASE": 0.9875159694549821,
+      "R2": 0.9883260462831676,
+      "bias": 12.345970114413612
+    },
+    {
+      "model": "Ridge1",
+      "seconds": 0.2634368999997605,
+      "params": "Pipeline(steps=[('standardscaler', StandardScaler()),\n                ('ridge', Ridge(alpha=1, solver='cholesky'))])",
+      "MAE": 215.3712713272602,
+      "MSE": 1810637.329395673,
+      "RMSE": 1345.599245464887,
+      "WAPE": 29.125107136133476,
+      "MASE": 3.746817773592133,
+      "R2": 0.928097580078593,
+      "bias": 211.91679387091776
+    },
+    {
+      "model": "Hist15",
+      "seconds": 4.903445199999624,
+      "params": "HistGradientBoostingRegressor(early_stopping=False, max_iter=60,\n                              max_leaf_nodes=15, random_state=110)",
+      "MAE": 53.870471160965714,
+      "MSE": 254576.9440628514,
+      "RMSE": 504.55618523892,
+      "WAPE": 7.285016401528406,
+      "MASE": 0.9041721389079744,
+      "R2": 0.9898904667228831,
+      "bias": -0.7194300761542033
+    },
+    {
+      "model": "Hist31",
+      "seconds": 3.2819712999998956,
+      "params": "HistGradientBoostingRegressor(early_stopping=False, max_iter=60,\n                              random_state=110)",
+      "MAE": 53.370327363359515,
+      "MSE": 246397.82424987628,
+      "RMSE": 496.38475424802914,
+      "WAPE": 7.217380910504077,
+      "MASE": 0.9013087558100824,
+      "R2": 0.9902152686574462,
+      "bias": 1.1290405781640536
+    },
+    {
+      "model": "MLP_CPU",
+      "seconds": 9.172149700001683,
+      "params": "{'best': 24, 'batch': 512}",
+      "MAE": 70.11605398478964,
+      "MSE": 360156.72283654305,
+      "RMSE": 600.1305881527312,
+      "WAPE": 9.48194051920163,
+      "MASE": 1.2252048353596565,
+      "R2": 0.9856977764113843,
+      "bias": -18.429919028870263
+    }
+  ],
+  "files": {
+    "Hist15.joblib": "993582d05e29b6f7463bc9292fff0038d9dcd93424d4b1a3cdad97a5ce632a73",
+    "Hist31.joblib": "933e83dde401f248a8130e399b764d9d03f1b37a4c5df3bd07f1d32e0b15dfe2",
+    "intervals.npz": "df7a97e37cc8a9d64a852ef5ea4a398b7d7915156673283be12782977f39d859",
+    "MLP_CPU.joblib": "fbbb7f1252b1847ab7723082c7be5daf01c212ec9fa3145d8f3a762e9cfa56c6",
+    "MLP_CPU_last.joblib": "711d13168b12ed91ea13f543eb51ab033767b3f481eb867c70aa37f5014be1c6",
+    "profile.joblib": "698dddef462dab4af88f05f951eb1e5ae4110bac938f7e375c3ea6013daa3375",
+    "Ridge1.joblib": "34f3e6dded2a1bc9d545b428f46d01b505c5e746c2afa017ba0bb4d15d6f7c3e",
+    "Ridge100.joblib": "9a0378ce84df25ab1da32b0ba9ff62bdd4d824a76cbea076c8b62e52dedc7c95"
+  }
+}

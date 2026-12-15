@@ -1,0 +1,20 @@
+{
+  "key": "d51565f2cb5a6b768d06ba1bbd3c084c6e2f3aab07f00c6f2dcb80e90175124becb1477450261f0d3335b73e5e9797450d94ddfd4fa5277aea88274635de7722",
+  "sha256": "d51565f2cb5a6b768d06ba1bbd3c084c6e2f3aab07f00c6f2dcb80e90175124b",
+  "parquet": "6a8cb6f81469cc943e8ef53f8df7d7d0dab148c1876e50308e4e20ae52899326",
+  "rows": 140256,
+  "columns": 371,
+  "customers": 370,
+  "first": "2011-01-01 00:15:00",
+  "last": "2015-01-01 00:00:00",
+  "hours": 35064,
+  "zeros": 10457342,
+  "initial_zeros": 9958262,
+  "late_day": 212,
+  "invalid": 0,
+  "duplicates": 0,
+  "gaps": 0,
+  "kWh": 6857008632.744044,
+  "max_abs_kWh": 0.14826226979494095,
+  "seconds": 37.094675900000766
+}

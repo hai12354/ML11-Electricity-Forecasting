@@ -1,5 +1,7 @@
 # Từ điển dữ liệu ElectricityLoadDiagrams20112014
 
+**Quy ước đã dùng trong thực nghiệm.** Timestamp (mốc thời gian), ví dụ `2011-01-01 00:15:00`, xác định thứ tự và các biến lịch. Load (phụ tải) của mỗi điểm MT được đọc dạng số thực kW. Ví dụ theo từng mã và thời điểm dương đầu nằm ở [meters.csv](../results/experiments/meters.csv). Trường `example_kw` là trung bình giờ đầu sau gộp. Giá trị gốc 15 phút xem ở bảng đầu notebook 01. Mốc cuối khoảng là giả định dựa vào hai biên tệp. Parquet gắn nhãn đầu giờ và lưu float32. Xem [thẻ dữ liệu](../DATA_CARD.md) để phân biệt dữ liệu nguồn và đặc trưng.
+
 Dữ liệu gốc nằm ở `data/raw/LD2011_2014.txt`. Tệp văn bản dùng dấu chấm phẩy (`;`) để phân tách cột và dấu phẩy (`,`) làm dấu thập phân. Dòng đầu là tiêu đề. Mỗi dòng tiếp theo chứa mốc thời gian và số đo phụ tải của 370 khách hàng.
 
 | Tên cột trong tệp gốc | Số cột | Kiểu khi đọc | Đơn vị hoặc định dạng | Ý nghĩa |

@@ -1,5 +1,4 @@
-# Python 3.11. Select the CPU or CUDA build of PyTorch as described in README.md.
-torch==2.6.0
+# Python 3.11 · Dữ liệu, mô hình và đo lường
 numpy==2.3.5
 pandas==2.3.3
 pyarrow==22.0.0
@@ -7,7 +6,31 @@ scipy==1.16.3
 scikit-learn==1.8.0
 statsmodels==0.14.6
 matplotlib==3.10.8
+psutil==7.2.2
+joblib==1.6.0
+python-dateutil>=2.8.2
+
+# Sổ học tập và trực quan hóa
 seaborn==0.13.2
 jupyterlab==4.5.6
 ipykernel==7.2.0
 tqdm==4.70.1
+nbclient==0.11.0
+nbformat==5.11.1
+
+# Xuất tài liệu
+python-docx==1.2.0
+python-pptx==1.0.2
+reportlab==4.4.9
+PyMuPDF==1.28.2
+fonttools>=4.50
+
+# Ứng dụng và kiểm thử
+streamlit==1.45.1
+altair==5.5.0
+pillow>=7.1
+pytest==8.3.4
+
+# Tùy chọn cho MLP/GRU PyTorch và scripts/check_environment.py
+# environment.yml chọn torch 2.6.0 cu124 trên Windows. Bản MLP CPU dùng scikit-learn.
+# Chỉ scripts/browser_qa.py cần Playwright kèm Chromium trong môi trường điều khiển.

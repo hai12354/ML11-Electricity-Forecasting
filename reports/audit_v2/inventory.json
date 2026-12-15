@@ -1,0 +1,330 @@
+{
+  "CHECKLIST.md": {
+    "chars": 3019,
+    "lines": 30,
+    "hash": "198c3e8ed4a971c0f30ec3cb85a3fe21c05624d29ad085fdeb75f99690f01a66"
+  },
+  "DATA_CARD.md": {
+    "chars": 2207,
+    "lines": 11,
+    "hash": "91b4812f494008e99a49c92bbfe55d8b2f89ee1699b9c245b5c984cd1605c394"
+  },
+  "MODEL_CARD.md": {
+    "chars": 2364,
+    "lines": 25,
+    "hash": "4050554eaf0c47ff36c2c8c853ced49fcbc39a87b5262d60ae568f921c36c8a4"
+  },
+  "NEXT_STEPS.md": {
+    "chars": 1823,
+    "lines": 9,
+    "hash": "edbdae38eae8e0cfdd0bee8ffbf349c7b449f4d4932dfa0ed60f0cce56674358"
+  },
+  "README.md": {
+    "chars": 3863,
+    "lines": 58,
+    "hash": "b3978e04135f946e16a1dd3eaab43dd2af3ddc48af215669d9d29d6d026b4ca2"
+  },
+  "REPRODUCIBILITY.md": {
+    "chars": 3792,
+    "lines": 23,
+    "hash": "4b665612c6f6f0935f0440cf44b369ef153a64623dc24f26cc304bab5b2c8284"
+  },
+  "WEEK1_ACCEPTANCE.md": {
+    "chars": 841,
+    "lines": 13,
+    "hash": "cc3639e0e5cb73cd8cfbf01e06402d7cad63f6532847b4d1cabb58b14f2476ef"
+  },
+  "WEEK2_ACCEPTANCE.md": {
+    "chars": 705,
+    "lines": 12,
+    "hash": "18c045ea27a463a6dffe3ac1b4c481c9025801455ff53873e830bef0c4210353"
+  },
+  "WEEK3_ACCEPTANCE.md": {
+    "chars": 893,
+    "lines": 14,
+    "hash": "b93b4427b1675dba80c654f3e22243dae3f1130e8627e69d04a96dfe311d325f"
+  },
+  "WEEK4_ACCEPTANCE.md": {
+    "chars": 1319,
+    "lines": 14,
+    "hash": "10cd3a44fc60fe8a1d0feaac62143aece52644c67dc0a4ab2dfd6a7863baf8b5"
+  },
+  "run_all.py": {
+    "chars": 3024,
+    "lines": 55,
+    "hash": "5fb92b7f36a15375bb57598444f74e7836d9fff58395e06ecbfacbfab692b64a"
+  },
+  "app\\main.py": {
+    "chars": 6935,
+    "lines": 131,
+    "hash": "0af987c50daeba4a99191a757945ec791f796a6927997107bdd5e2b6482e05b0"
+  },
+  "tests\\test_app.py": {
+    "chars": 1321,
+    "lines": 32,
+    "hash": "0dab63585ecaa2173e21085a5e6adb8ebcc57e1ef7f92e7b54985bad0348162f"
+  },
+  "tests\\test_ml11.py": {
+    "chars": 5842,
+    "lines": 146,
+    "hash": "d7e5e2392981025a4721a044d05e3e00d4a8db44042e83be04abf1e532df4e92"
+  },
+  "scripts\\audit_v2.py": {
+    "chars": 7833,
+    "lines": 131,
+    "hash": "15433e6f845c4bd94197f9a36c2f7422a3a8239f374b0db3428d3007621796bb"
+  },
+  "scripts\\books.py": {
+    "chars": 5021,
+    "lines": 89,
+    "hash": "5d4a81b2c4711deb1255099b561f05ca382864569ab2282e7f8c309081150205"
+  },
+  "scripts\\check_environment.py": {
+    "chars": 2786,
+    "lines": 70,
+    "hash": "0e9d18bc25c7c0d41f73a8784af75eedeed22f961e2a491852fc6102febe7e04"
+  },
+  "scripts\\download_data.py": {
+    "chars": 4426,
+    "lines": 102,
+    "hash": "e19d566bba4d364e82bc196f4e322f0985cee91d01c5b3608867f7b2eb630f8d"
+  },
+  "scripts\\health.py": {
+    "chars": 987,
+    "lines": 21,
+    "hash": "b6829ea5eb6701eaba2ad7ded82147dc472d7ca7e41a4538d9d7efe7f1aac205"
+  },
+  "scripts\\lessons.py": {
+    "chars": 22452,
+    "lines": 215,
+    "hash": "0cdc23b6aad09c8a2fdc1349c0cef8a56ee851c939db9a8f452424e8648358d4"
+  },
+  "scripts\\practice.py": {
+    "chars": 3201,
+    "lines": 54,
+    "hash": "5ad4d4e0e8205d6ccacf1d7781dfb0266c01228cec7694ad893b3be65aca95fc"
+  },
+  "scripts\\publish.py": {
+    "chars": 17449,
+    "lines": 267,
+    "hash": "7e9b85bf2b91d09d104ae182d0042024e7db2f1271f163d3f2371ffb23ebd7cb"
+  },
+  "scripts\\verify.py": {
+    "chars": 2629,
+    "lines": 51,
+    "hash": "02cd6aad23e61b6796a668d4c78238bc4ac3fc3651d06c8b3431a2008c2d79c7"
+  },
+  "scripts\\verify_pdf.py": {
+    "chars": 367,
+    "lines": 7,
+    "hash": "2d5667a76591821c4e64d41e035282aea8ae5e1961d294b4099dbe9181a6ee82"
+  },
+  "src\\data.py": {
+    "chars": 3508,
+    "lines": 82,
+    "hash": "ecb1477450261f0d3335b73e5e9797450d94ddfd4fa5277aea88274635de7722"
+  },
+  "src\\eda.py": {
+    "chars": 1520,
+    "lines": 32,
+    "hash": "8d6071617194051f9db806424a34645475495f2d2c3367b1692a48df08e3db63"
+  },
+  "src\\features.py": {
+    "chars": 4254,
+    "lines": 98,
+    "hash": "0fc8367ed59488791e7c6def587040b85dca6c02a200d8f7a5ece3f470c8534e"
+  },
+  "src\\metrics.py": {
+    "chars": 3485,
+    "lines": 80,
+    "hash": "08d1921cb387e62c0738c5080ce169638f0b4567a3f3f3f8a8a5518b69d95e65"
+  },
+  "src\\neural.py": {
+    "chars": 3293,
+    "lines": 78,
+    "hash": "4c8efdf7c0e90c00613da50e4de8ff353f9a63b21710ea55d74fee6302400558"
+  },
+  "src\\review.py": {
+    "chars": 1315,
+    "lines": 28,
+    "hash": "39c7f56ae87337ae933e1282c94c00246fd365ddfd0fd0d364dd392876e1e92b"
+  },
+  "src\\train.py": {
+    "chars": 7865,
+    "lines": 155,
+    "hash": "f7a22ab27cfed259c339399c87c3c1b903b00afb906f47dec5e7e33c55424483"
+  },
+  "docs\\data_dictionary.md": {
+    "chars": 114367,
+    "lines": 409,
+    "hash": "71fb523974da71affbc9d07c13f40d5067aa299fe95e622552be27718690a496"
+  },
+  "docs\\PHAN_CONG.md": {
+    "chars": 448,
+    "lines": 11,
+    "hash": "901f3d68a06a07c041e73e8992d0522523aee431f6dcdc24fbb429e22753df96"
+  },
+  "reports\\VAN_DAP.md": {
+    "chars": 12601,
+    "lines": 144,
+    "hash": "9605c87da7bb292627776cf21ace829b53252b3d1881c936b70155cd1f18df72"
+  },
+  "outputs\\full.log": {
+    "chars": 929,
+    "lines": 27,
+    "hash": "790ad27f062eb088c4875da776b121fb406dd9e0276d4bddf9e4b3c074560bee"
+  },
+  "outputs\\smoke.log": {
+    "chars": 390,
+    "lines": 18,
+    "hash": "3f318ad621854c29a2acfd04ac83ebead67af074c6b4db1034e8ec5e9f9c1cf2"
+  },
+  "results\\experiments\\artifacts.json": {
+    "chars": 189,
+    "lines": 14,
+    "hash": "ba2c06cf6676fe329cf172473e0a9d79bd35b64f05ecc0eb5fd9b0a748aceb8a"
+  },
+  "results\\experiments\\audit.json": {
+    "chars": 660,
+    "lines": 20,
+    "hash": "d195de4fea755e983c5cefe035db04e486616a1ce37d19cb055de8aff3f8ab16"
+  },
+  "results\\experiments\\books.json": {
+    "chars": 1097,
+    "lines": 66,
+    "hash": "a5e082151fe700af4552443a498f97f3909775f9ffc5b5456c642547170d5343"
+  },
+  "results\\experiments\\cleanup.txt": {
+    "chars": 796,
+    "lines": 16,
+    "hash": "64d0920e847bb18987de4877f67da4d8821b6ec952ef261376a93577c7642873"
+  },
+  "results\\experiments\\health.txt": {
+    "chars": 27,
+    "lines": 1,
+    "hash": "81abfbb48bfdda0339c8421ac46d98fb9e2111cb4f15eee83dd6491347f561b4"
+  },
+  "results\\experiments\\lock.json": {
+    "chars": 5249,
+    "lines": 156,
+    "hash": "aad810a44feb59705abadf65ca540de58b909a9010d584d3bb4ba2d398926bf2"
+  },
+  "results\\experiments\\meters.csv": {
+    "chars": 20752,
+    "lines": 371,
+    "hash": "ac1972b045783bee9fab85f2c535f763d75e81ae3d38c8e7248cfc1997313e4c"
+  },
+  "results\\experiments\\pytest.txt": {
+    "chars": 112,
+    "lines": 2,
+    "hash": "68fa43c15977a8ad7a20218219cba5b80eb941b5b6479e04c17a2241d3fb7d8d"
+  },
+  "results\\experiments\\resources.csv": {
+    "chars": 772,
+    "lines": 14,
+    "hash": "979380229084b2aa58397be802b49beff2c14880d0367d1fe49cc381311262b1"
+  },
+  "results\\experiments\\time.json": {
+    "chars": 57,
+    "lines": 1,
+    "hash": "d601a2a133a816c5e9d2409c03f729abd99c9aba6b043b075dc4843160055b2e"
+  },
+  "notebooks\\01_data_overview.ipynb": [
+    31,
+    17,
+    31,
+    18,
+    6,
+    16,
+    43,
+    49,
+    52,
+    32,
+    13,
+    15,
+    13,
+    19,
+    30,
+    24,
+    28,
+    17,
+    21,
+    19,
+    29,
+    21,
+    17,
+    25,
+    29,
+    10
+  ],
+  "notebooks\\02_eda_preprocessing.ipynb": [
+    12,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    9
+  ],
+  "notebooks\\03_features_clusters.ipynb": [
+    12,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    8
+  ],
+  "notebooks\\04_baselines_ml.ipynb": [
+    12,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "notebooks\\05_deep_learning.ipynb": [
+    12,
+    5,
+    5,
+    7
+  ],
+  "notebooks\\06_walk_ablation.ipynb": [
+    12,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    7
+  ],
+  "notebooks\\07_interval_evaluation.ipynb": [
+    12,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6
+  ],
+  "notebooks\\08_errors_conclusion.ipynb": [
+    12,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    8
+  ]
+}
