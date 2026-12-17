@@ -1,4 +1,12 @@
+[![Electricity Forecasting · Python · HistGradientBoosting · Streamlit](https://raw.githubusercontent.com/trananhhai2006/trananhhai2006/main/portfolio/ML11-Electricity-Forecasting.svg)](https://github.com/trananhhai2006)
+
 # ML11 · Dự báo phụ tải điện 24 giờ tới cho 370 khách hàng
+
+| Tổng quan | Electricity Forecasting |
+| --- | --- |
+| Kiến trúc | Mỗi ngày, hệ thống tạo dự báo theo giờ cho 370 khách hàng trong 24 giờ tới. Mục 4–5 trình bày cách tạo đặc trưng và ngăn rò rỉ dữ liệu. |
+| Kết quả thực nghiệm | Hist31 đạt MAE **46,14 kW** trên tập kiểm tra. Khoảng dự báo mục tiêu 80% bao phủ **77,19%** số đo. |
+| Bắt đầu | Dùng mục 1 để phát lại dữ liệu lịch sử trên Streamlit hoặc mục 2 để thiết lập môi trường cục bộ. |
 
 **Lúc 00:00, cần dự trù bao nhiêu công suất cho từng giờ trong ngày?** ML11 dùng lịch sử công suất và lịch Bồ Đào Nha để trả về 24 dự báo theo giờ, mỗi dự báo có cận dưới và cận trên. Người điều độ có thể xem giờ dự kiến đạt đỉnh, ước tính điện năng cả ngày và nhận biết khi nào cần xem xét thêm phương án dự phòng.
 
@@ -55,7 +63,7 @@ Mở địa chỉ Streamlit in ra, thường là `http://127.0.0.1:8501`. Dừng
 Hướng dẫn áp dụng cho **nhánh đã chứa bản nâng cấp này**. Trước khi các thay đổi cục bộ được đẩy lên GitHub, kho từ xa có thể còn thiếu mã và báo cáo. Kiểm tra có `run_all.py` và `app/main.py` sau khi sao chép kho. Nếu đã có bản làm việc đầy đủ, dùng [mục 1](#mo-ung-dung).
 
 ```powershell
-git clone --branch week-1/data-overview https://github.com/hai12354/ML11-Electricity-Forecasting.git
+git clone https://github.com/trananhhai2006/ML11-Electricity-Forecasting.git
 Set-Location ML11-Electricity-Forecasting
 conda create -n ml11 python=3.11 pip -y
 conda activate ml11
