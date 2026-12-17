@@ -1,4 +1,31 @@
-[![Electricity Forecasting · Python · HistGradientBoosting · Streamlit](https://raw.githubusercontent.com/trananhhai2006/trananhhai2006/main/portfolio/ML11-Electricity-Forecasting.svg)](https://github.com/trananhhai2006)
+[![TAH · Electricity Forecasting · Time series](https://raw.githubusercontent.com/trananhhai2006/trananhhai2006/main/assets/banners/ML11-Electricity-Forecasting-v3.svg)](https://github.com/trananhhai2006)
+
+## Electricity Forecasting · Evaluated
+
+Predict hourly demand for the next 24 hours. **370 customers · 46.14 kW test MAE.**
+
+### Problem and objective
+
+How much power should be reserved at midnight for each of the next 24 hours?
+
+| Project overview | Implementation |
+| --- | --- |
+| Dataset and inputs | UCI ElectricityLoadDiagrams20112014 · 370 customers. The final replay covers November and December 2014. |
+| Method and architecture | Generate features available at forecast time → compare baselines and boosted models → evaluate rolling windows → replay forecasts in Streamlit. |
+| Technology stack | HistGradientBoosting · Streamlit |
+| Repository structure | [app](app) · [results/metrics](results/metrics) · [docs](docs) |
+
+### Installation and usage
+
+Install `requirements.txt` with pip in the environment from §2. With the saved results present, run `python run_all.py app`.
+
+### Experimental results, limitations and next steps
+
+Hist31 reached 46.14 kW MAE. The nominal 80% interval covered 77.19% of readings. Recalibrate intervals on a separate time window before testing on live data.
+
+**Author and project context** · [Tran Anh Hai](https://github.com/trananhhai2006) · Time series. See the original Vietnamese documentation below for scope and credits.
+
+---
 
 # ML11 · Dự báo phụ tải điện 24 giờ tới cho 370 khách hàng
 
